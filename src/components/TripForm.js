@@ -39,7 +39,7 @@ function TripForm({ onTripSaved, onToggleReport, showReport }) {
 
   return (
     <div className="container">
-      <h2>🚚 Trip Entry</h2>
+      <h2>Trip Entry</h2>
 
       <div className="grid">
         <div>

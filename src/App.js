@@ -1,6 +1,8 @@
 import TripForm from "./components/TripForm";
 import TripList from "./components/TripList";
 import { useState } from "react";
+import Header from "./components/Header";
+
 
 function App() {
   const [refreshFlag, setRefreshFlag] = useState(false);
@@ -11,7 +13,10 @@ function App() {
   };
 
   return (
+
+
     <>
+      <Header />
       <TripForm
         onTripSaved={onTripSaved}
         onToggleReport={() => setShowReport(!showReport)}
@@ -20,6 +25,7 @@ function App() {
 
       <TripList refreshFlag={refreshFlag} />
     </>
+
   );
 }
 

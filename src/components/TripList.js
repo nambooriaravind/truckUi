@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { getAllTrips } from "../api/tripApi";
 import ExpenseForm from "./ExpenseForm";
 import { updateExpense } from "../api/tripApi";
+import { deleteExpense } from "../api/tripApi";
+
 
 
 function TripList({ refreshFlag }) {
@@ -29,6 +31,13 @@ const saveEdit = async () => {
   setEditingExpenseId(null);
   loadTrips();
 };
+
+const removeExpense = async (id) => {
+  if (!window.confirm("Delete this expense?")) return;
+  await deleteExpense(id);
+  loadTrips();
+};
+
 
 
   useEffect(() => {
@@ -114,86 +123,84 @@ const saveEdit = async () => {
               </p>
             ) : (
               <>
-                <table width="100%" border="1" cellPadding="6">
-                  <thead>
-                    <tr>
-                      <th>Type</th>
-                      <th>Amount</th>
-                      <th>Date</th>
-                      <th>Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {expenses.map((exp) => (
-                      <tr key={exp.id}>
-                       <td>
-                         {editingExpenseId === exp.id ? (
-                           <select
-                             name="expenseType"
-                             value={editedExpense.expenseType}
-                             onChange={handleEditChange}
-                           >
-                             <option value="FUEL">Fuel</option>
-                             <option value="TOLL">Toll</option>
-                             <option value="REPAIR">Repair</option>
-                             <option value="FOOD">Food</option>
-                             <option value="OTHER">Other</option>
-                           </select>
-                         ) : (
-                           exp.expenseType
-                         )}
-                       </td>
+              <table className="expense-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Notes</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+          {expenses.map(exp => (
+            <tr key={exp.id}>
+              {editingExpenseId === exp.id ? (
+                <>
+                  <td>
+                    <select
+                      name="expenseType"
+                      value={editedExpense.expenseType}
+                      onChange={handleEditChange}
+                    >
+                      <option value="FUEL">FUEL</option>
+                      <option value="REPAIR">REPAIR</option>
+                      <option value="TOLL">TOLL</option>
+                      <option value="FOOD">FOOD</option>
+                    </select>
+                  </td>
+                  <td>
+                    <input
+                      name="amount"
+                      value={editedExpense.amount}
+                      onChange={handleEditChange}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="date"
+                      name="expenseDate"
+                      value={editedExpense.expenseDate}
+                      onChange={handleEditChange}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      name="notes"
+                      value={editedExpense.notes}
+                      onChange={handleEditChange}
+                    />
+                  </td>
+                  <td>
+                    <button className="small" onClick={saveEdit}>Save</button>
+                  </td>
+                </>
+              ) : (
+                <>
+                  <td className="expense-type">{exp.expenseType}</td>
+                  <td className="expense-amount">₹{exp.amount}</td>
+                  <td className="expense-date">{exp.expenseDate}</td>
+                  <td className="expense-notes">{exp.notes}</td>
+            <td className="expense-actions">
+              <button className="small" onClick={() => startEdit(exp)}>Edit</button>
+              <button
+                className="small"
+                style={{ background: "#e53935", marginLeft: "6px" }}
+                onClick={() => removeExpense(exp.id)}
+              >
+                Delete
+              </button>
+            </td>
 
-                       <td>
-                         {editingExpenseId === exp.id ? (
-                           <input
-                             type="number"
-                             name="amount"
-                             value={editedExpense.amount}
-                             onChange={handleEditChange}
-                           />
-                         ) : (
-                           exp.amount
-                         )}
-                       </td>
+                </>
+              )}
+            </tr>
+          ))}
 
-                       <td>
-                         {editingExpenseId === exp.id ? (
-                           <input
-                             type="date"
-                             name="expenseDate"
-                             value={editedExpense.expenseDate}
-                             onChange={handleEditChange}
-                           />
-                         ) : (
-                           exp.expenseDate
-                         )}
-                       </td>
+                </tbody>
+              </table>
 
-                       <td>
-                         {editingExpenseId === exp.id ? (
-                           <input
-                             name="notes"
-                             value={editedExpense.notes}
-                             onChange={handleEditChange}
-                           />
-                         ) : (
-                           exp.notes
-                         )}
-                       </td>
-
-                       <td>
-                         {editingExpenseId === exp.id ? (
-                           <button onClick={saveEdit}>Save</button>
-                         ) : (
-                           <button onClick={() => startEdit(exp)}>Edit</button>
-                         )}
-                       </td>
-
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
 
                 <p>
                   <strong>Total Expense: ₹{totalAmount}</strong>

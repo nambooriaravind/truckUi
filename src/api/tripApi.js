@@ -26,5 +26,9 @@ export const downloadWeeklyReport = (start, end) => {
     responseType: "blob"
   });
 };
+export const deleteExpense = (id) => {
+  return axios.delete(`${BASE_URL}/trips/expenses/${id}`);
+};
+
 
 
