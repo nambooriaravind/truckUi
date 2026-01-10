@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { saveTrip } from "../api/tripApi";
+import WeeklyReport from "./WeeklyReport";
 
-
-function TripForm({ onTripSaved, onToggleReport }) {
+function TripForm({ onTripSaved, onToggleReport, showReport }) {
   const [trip, setTrip] = useState({
     tripDate: "",
     sourceLocation: "",
@@ -11,8 +11,6 @@ function TripForm({ onTripSaved, onToggleReport }) {
     notes: ""
   });
 
-
-
   const handleChange = (e) => {
     setTrip({
       ...trip,
@@ -20,26 +18,24 @@ function TripForm({ onTripSaved, onToggleReport }) {
     });
   };
 
-const handleSubmit = async () => {
-  try {
-    await saveTrip(trip);
-    alert("Trip saved successfully!");
+  const handleSubmit = async () => {
+    try {
+      await saveTrip(trip);
+      alert("Trip saved successfully!");
 
-    setTrip({
-      tripDate: "",
-      sourceLocation: "",
-      destinationLocation: "",
-      materialCarried: "",
-      notes: ""
-    });
+      setTrip({
+        tripDate: "",
+        sourceLocation: "",
+        destinationLocation: "",
+        materialCarried: "",
+        notes: ""
+      });
 
-    onTripSaved(); // 🔥 notify App
-  } catch (error) {
-    alert("Failed to save trip");
-  }
-};
-
-
+      onTripSaved();
+    } catch (error) {
+      alert("Failed to save trip");
+    }
+  };
 
   return (
     <div className="container">
@@ -100,20 +96,27 @@ const handleSubmit = async () => {
 
       <button onClick={handleSubmit}>Save Trip</button>
 
+      {/* Weekly Report Button */}
       <div style={{ marginTop: "10px", textAlign: "center" }}>
         <button
           type="button"
           onClick={onToggleReport}
           style={{
-            padding: "12px 12px",
+            padding: "6px 12px",
             fontSize: "14px",
             width: "auto"
           }}
         >
-          Weekly Report
+          {showReport ? "Close Weekly Report" : "Weekly Report"}
         </button>
       </div>
 
+      {/* Weekly Report Form */}
+      {showReport && (
+        <div style={{ marginTop: "10px" }}>
+          <WeeklyReport compact />
+        </div>
+      )}
     </div>
   );
 }

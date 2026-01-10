@@ -1,6 +1,5 @@
 import TripForm from "./components/TripForm";
 import TripList from "./components/TripList";
-import WeeklyReport from "./components/WeeklyReport";
 import { useState } from "react";
 
 function App() {
@@ -16,13 +15,8 @@ function App() {
       <TripForm
         onTripSaved={onTripSaved}
         onToggleReport={() => setShowReport(!showReport)}
+        showReport={showReport}
       />
-
-      {showReport && (
-        <div style={{ marginTop: "10px", paddingLeft: "10px" }}>
-          <WeeklyReport compact />
-        </div>
-      )}
 
       <TripList refreshFlag={refreshFlag} />
     </>
