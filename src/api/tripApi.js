@@ -20,5 +20,11 @@ export const getExpensesByTrip = (tripId) => {
 export const updateExpense = (expenseId, expense) => {
   return axios.put(`${BASE_URL}/trips/expenses/${expenseId}`, expense);
 };
+export const downloadWeeklyReport = (start, end) => {
+  return axios.get(`${BASE_URL}/reports/weekly`, {
+    params: { start, end },
+    responseType: "blob"
+  });
+};
 
 

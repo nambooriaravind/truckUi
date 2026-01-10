@@ -2,7 +2,7 @@ import { useState } from "react";
 import { saveTrip } from "../api/tripApi";
 
 
-function TripForm({onTripSaved}) {
+function TripForm({ onTripSaved, onToggleReport }) {
   const [trip, setTrip] = useState({
     tripDate: "",
     sourceLocation: "",
@@ -99,6 +99,21 @@ const handleSubmit = async () => {
       />
 
       <button onClick={handleSubmit}>Save Trip</button>
+
+      <div style={{ marginTop: "10px", textAlign: "center" }}>
+        <button
+          type="button"
+          onClick={onToggleReport}
+          style={{
+            padding: "12px 12px",
+            fontSize: "14px",
+            width: "auto"
+          }}
+        >
+          Weekly Report
+        </button>
+      </div>
+
     </div>
   );
 }
