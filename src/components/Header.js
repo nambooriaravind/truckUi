@@ -1,7 +1,7 @@
 function Header() {
   return (
     <div className="app-header">
-      🚚 Truck Daily Report
+         Report Trip
     </div>
   );
 }

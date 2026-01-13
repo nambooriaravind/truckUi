@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8081/api";
+const BASE_URL = "http://localhost:8082/api";
 
 export const saveTrip = (trip) => {
   return axios.post(`${BASE_URL}/trips`, trip);
@@ -29,6 +29,11 @@ export const downloadWeeklyReport = (start, end) => {
 export const deleteExpense = (id) => {
   return axios.delete(`${BASE_URL}/trips/expenses/${id}`);
 };
+
+export const deleteTrip = (id) => {
+  return axios.delete(`${BASE_URL}/trips/${id}`);
+};
+
 
 
 
